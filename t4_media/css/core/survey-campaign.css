@@ -351,3 +351,16 @@ h4.corporatePageHeading.csoblue { color: #0099b4; }
 
 /* BLOCK LINK ITEM STYLES MOVED TO INFOBYTE.CSS */
 
+
+h1.heading-by-line, h2.heading-by-line,
+h3.heading-by-line, h4.heading-by-line,
+h5.heading-by-line, h6.heading-by-line {
+   margin-bottom: 2rem;
+   padding: 0 1.5rem 0.5rem 0;
+   border-bottom: 3px solid #9BBDBF;
+   width: fit-content;
+}
+.heading-by-line.yellow { border-color: #fabd52; }
+.heading-by-line.grey-blue { border-color: #A3AFCC; }
+.heading-by-line.soft-blue { border-color: #87B8C1; }
+

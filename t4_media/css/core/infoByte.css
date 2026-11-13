@@ -1001,6 +1001,11 @@ Add a grid around other elements
     .solo-grid.shaded-bg {
         background-color: #f5f6fa;
     }
+    .solo-grid.grid-row-gap-sm { grid-row-gap: 1rem; }
+    .solo-grid.grid-row-gap-md { grid-row-gap: 1.5rem; }
+    .solo-grid.grid-row-gap-lg { grid-row-gap: 2rem; }
+    .solo-grid.grid-col-gap-md { grid-column-gap: 1.5rem; }
+    .solo-grid.grid-col-gap-lg { grid-column-gap: 2rem; }
     
     .solo-grid .shaded-bg, .solo-grid .shaded-bg.cobalt {
     /* if the child div has a shaded-bg, add a bg colour and padding */
@@ -1074,6 +1079,9 @@ Add a grid around other elements
         .solo-grid.solo-grid-4up {
             grid-template-columns: repeat(2, 1fr);
         }
+        .solo-grid.solo-grid-70-30 {
+            grid-template-columns: 70% 30%;
+        }
         /* grid utility - justify end for 2+ cols */
         .solo-grid.solo-grid-3up .grid-justify-end,
         .solo-grid.solo-grid-4up .grid-justify-end {
@@ -1090,6 +1098,9 @@ Add a grid around other elements
         }
         .solo-grid.solo-grid-4up {
             grid-template-columns: repeat(4, 1fr);
+        }
+        .solo-grid.solo-grid-70-30 {
+            grid-template-columns: 70% 30%;
         }
         /* apply grid utility here now that 2up displays 2 cols */
         .solo-grid.solo-grid-2up .grid-justify-end,
@@ -1109,6 +1120,10 @@ Add a grid around other elements
         .solo-grid.solo-grid-4up {
             grid-template-columns: repeat(4, 1fr);
         }
+         .solo-grid.solo-grid-70-30 {
+            grid-template-columns: 70% 30%;
+        }
+
     }
 
     .solo-grid .sub-grid {
