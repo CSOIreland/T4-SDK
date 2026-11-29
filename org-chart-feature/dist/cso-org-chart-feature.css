@@ -793,6 +793,18 @@
 .cso-org-chart-container .orgchart .node.with-bio {
   cursor: pointer;
 }
+.cso-org-chart-container .orgchart .node .bio-trigger {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cso-org-chart-container .orgchart .node .bio-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
 .cso-org-chart-container .orgchart .node .title, .cso-org-chart-container .orgchart .node .content, .cso-org-chart-container .orgchart .node .department {
   padding: 0 5px;
 }
