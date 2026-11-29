@@ -16,6 +16,20 @@
         cursor: pointer;
       }
 
+      .bio-trigger {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: -2px;
+        }
+      }
+
       width: $node-width;
       .title, .content, .department {
         padding: 0 5px;

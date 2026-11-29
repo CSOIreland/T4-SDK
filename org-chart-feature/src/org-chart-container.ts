@@ -247,6 +247,16 @@ export class OrgChartContainer {
     if (data?.bio) {
       node.classList.add(`with-bio`, "fancybox-dialog");
 
+      const title = node.querySelector(".title");
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "bio-trigger";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      if (title) {
+        while (title.firstChild) trigger.appendChild(title.firstChild);
+        title.appendChild(trigger);
+      }
+
       const fn = ((bio) =>
         function (e: MouseEvent) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -281,21 +291,24 @@ export class OrgChartContainer {
             padding: _isMobile ? [25, 0, 25, 0] : 25,
             closeBtn: true,
             afterLoad: function () {
-              const overlay = this?.locked?.[0];
+              const wrap = this.wrap?.[0] as HTMLElement;
+              const skin = wrap?.querySelector(".fancybox-skin");
+              const overlay = wrap?.closest(".fancybox-overlay");
+              if (skin) {
+                overlay?.classList.add(`${MAIN_CONTAINER}__fancybox--backdrop`);
 
-              if (overlay) {
-                overlay.classList.add(`${MAIN_CONTAINER}__fancybox--backdrop`);
-
-                const wrap = overlay.querySelector(
-                  ".fancybox-wrap"
-                ) as HTMLElement;
-
-                const skin = overlay.querySelector(
-                  ".fancybox-skin"
-                ) as HTMLElement;
+                wrap.setAttribute("role", "dialog");
+                wrap.setAttribute("aria-label", "Biography");
+                wrap.addEventListener("keydown", (event) => {
+                  if (event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    $.fancybox.close();
+                  }
+                });
 
                 if (isMobile()) {
-                  overlay.classList.add('isMobile');
+                  overlay?.classList.add('isMobile');
                   wrap.style.left = '0';
                   wrap.style.right = '0';
 
@@ -338,6 +351,12 @@ export class OrgChartContainer {
 
                 skin.appendChild(closeBtn);
               }
+            },
+            afterShow: function () {
+              this.wrap?.[0]?.querySelector(".close-bio")?.focus();
+            },
+            afterClose: function () {
+              trigger.focus();
             },
           }
 
