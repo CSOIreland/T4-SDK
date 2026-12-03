@@ -191,13 +191,14 @@
 
 .article-feature-image img {
     padding: 1em;
-    background-color: #f0f0f0;
+    background-color: #ededed;
 }
 
 .article-gallery-item {
     padding: 1em;
     margin: 1em;
-    background-color: #f0f0f0;
+    max-width: 19.33em;
+    background-color: #ededed;
 }
 
 .article-gallery-item.infographic-gallery-item {
@@ -1037,7 +1038,8 @@ Add a grid around other elements
     }
 
     .solo-grid .self-centred {
-        
+        align-self: center;
+        justify-self: center;
     }
     .solo-grid .self-right {
 
@@ -1082,6 +1084,9 @@ Add a grid around other elements
         .solo-grid.solo-grid-70-30 {
             grid-template-columns: 70% 30%;
         }
+        .solo-grid.solo-grid-60-40 {
+            grid-template-columns: 60% 40%;
+        }
         /* grid utility - justify end for 2+ cols */
         .solo-grid.solo-grid-3up .grid-justify-end,
         .solo-grid.solo-grid-4up .grid-justify-end {
@@ -1101,6 +1106,9 @@ Add a grid around other elements
         }
         .solo-grid.solo-grid-70-30 {
             grid-template-columns: 70% 30%;
+        }
+        .solo-grid.solo-grid-60-40 {
+            grid-template-columns: 60% 40%;
         }
         /* apply grid utility here now that 2up displays 2 cols */
         .solo-grid.solo-grid-2up .grid-justify-end,
@@ -1122,6 +1130,9 @@ Add a grid around other elements
         }
          .solo-grid.solo-grid-70-30 {
             grid-template-columns: 70% 30%;
+        }
+         .solo-grid.solo-grid-60-40 {
+            grid-template-columns: 60% 40%;
         }
 
     }
@@ -1376,3 +1387,132 @@ Add a grid around other elements
     margin-top: 6rem;
  }
  
+
+ /* Resources Card Styles */
+
+.link-card-grid {
+    text-decoration: none;
+    background: #fff;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 3fr 1fr;
+    grid-template-areas:
+    "link-title link-title"
+    "link-subtitle link-icon"
+}
+.link-card-title {
+    grid-area: link-title;
+    font-family: "Roboto Slab", Georgia, Times New Roman, serif;
+    font-weight: normal;
+    font-size: 1.3rem;
+    color: #3D454C;
+}
+@media screen and (min-width: 768px) {
+    .link-card-title {
+        font-size: 1.4rem;
+    }
+}
+
+.link-card-subtitle {
+    grid-area: link-subtitle;
+    font-family: "Roboto", Helvetica, Arial, sans-serif;
+    font-weight: normal;
+    font-size: 1rem;
+    color: #3D454C;
+}
+
+.link-card-icon {
+    grid-area: link-icon;
+    color: #3D454C;
+    font-size: 1.4rem;
+}
+
+
+/* Stat Theme Category Blocks */
+
+.stat-category-block {
+    background: white;
+}
+
+.stat-category-block a {
+    display: grid;
+    grid-template-rows: auto auto;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    border-bottom: 6px solid white;
+}
+.stat-category-block a:hover {
+    border-color: #579599;
+}
+
+.stat-category-block.solo {
+    width: fit-content;
+    max-width: 26rem;
+}
+
+/* Image */
+.stat-category-block img {
+    width: 100%;
+    aspect-ratio: 3/1;
+    object-fit: cover;
+    display: block;
+}
+
+
+
+/* Content area */
+.stat-category-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "title arrow"
+        "meta  arrow";
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+}
+
+@media screen and (min-width: 768px) {
+    .stat-category-inner {
+        min-height: 4rem;
+    }
+}
+
+.stat-category-inner h3 {
+    font-weight: 400;
+    color: #3D454C;
+    grid-area: title;
+    margin: 0;
+    line-height: 1.2;
+    font-size: 1.2rem;
+    align-self: self-start;
+}
+
+@media screen and (min-width: 768px) {
+    .stat-category-inner h3 {
+        font-size: 1.4rem;
+    }
+}
+
+.stat-category-inner p {
+    grid-area: meta;
+    margin: 0;
+    color: #3D454C;
+    align-self: self-start;
+}
+
+.stat-category-inner i {
+    grid-area: arrow;
+    font-size: 2.5rem;
+    color: #9bbec1;
+    align-self: center;
+    transition: transform 0.25s ease;
+}
+
+.stat-category-block a:hover .stat-category-inner i,
+.stat-category-block a:focus .stat-category-inner i {
+    transform: translateX(4px) scale(1.15);
+    color:#579599;
+}

@@ -211,11 +211,19 @@ padding-top: 20px;
 
 
 .lead-text-block {
-  margin: 2rem 0;
+  margin: 1rem 0;
+}
+@media screen and (min-width: 768px) {
+  .lead-text-block {
+    margin: 2rem 0;
+  }
 }
 .lead-text-block.shaded-bg {
   background-color: #F5F6FA;
   padding: 2rem;
+}
+.lead-text-block.shaded-bg.blue-tint {
+  background-color: #CAD6E0; 
 }
 
 

@@ -144,6 +144,10 @@ hr.page__divider {
 	border-bottom-color: #fabd52;
 }
 
+.img-border {
+	border: 5px solid #007a90;
+}
+
 .contentPage__highlight, .contentPage__highlight.purple {
    background-color: #e6e9f2;
    padding: 0.25rem 1rem;   
@@ -270,6 +274,7 @@ h4.corporatePageHeading.csoblue { color: #0099b4; }
 .pageLeadBlock.pink { border-color: #d3205c; }
 .pageLeadBlock.csogrey { border-color: #5b6670; }
 .pageLeadBlock.csoblue { border-color: #0099b4; }
+.pageLeadBlock.no-border { border-bottom-width: 0; }
 
 .pageLeadContent {
    display:flex;
@@ -351,7 +356,6 @@ h4.corporatePageHeading.csoblue { color: #0099b4; }
 
 /* BLOCK LINK ITEM STYLES MOVED TO INFOBYTE.CSS */
 
-
 h1.heading-by-line, h2.heading-by-line,
 h3.heading-by-line, h4.heading-by-line,
 h5.heading-by-line, h6.heading-by-line {
@@ -360,7 +364,7 @@ h5.heading-by-line, h6.heading-by-line {
    border-bottom: 3px solid #9BBDBF;
    width: fit-content;
 }
-.heading-by-line.yellow { border-color: #fabd52; }
+.heading-by-line.yellow { border-color: #FBAA34; }
 .heading-by-line.grey-blue { border-color: #A3AFCC; }
 .heading-by-line.soft-blue { border-color: #87B8C1; }
 
